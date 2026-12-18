@@ -262,12 +262,12 @@ function jsonp(s){
 async function searchImdb(q){
   const s=slug(q);if(!s)return[];
   try{
+    const j=await jsonp(s);
+    return normRes(j.d);
+  }catch(e){
     const r=await fetch(`https://v3.sg.media-imdb.com/suggestion/${s[0]}/${encodeURIComponent(s)}.json`);
     if(!r.ok)throw 0;
     return normRes((await r.json()).d);
-  }catch(e){
-    const j=await jsonp(s);
-    return normRes(j.d);
   }
 }
 
